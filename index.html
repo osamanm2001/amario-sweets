@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أماريو لصناعة الحلويات | AMARIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cream-screen-border" aria-hidden="true"></div>
+
+    <header>
+        <div class="patisserie-badge">
+            <span class="sparkle">✦</span>
+            <span>ARTISANAL PATISSERIE • HANDCRAFTED</span>
+            <span class="sparkle">✦</span>
+        </div>
+        <h1>أماريو لصناعة الحلويات</h1>
+        <p class="subtitle">نُحضّر كل قطعة بشغف وحرفية في مطبخنا الخاص — اختر القسم وتذوّق الفخامة</p>
+    </header>
+
+    <main class="container">
+        <div class="cards-grid">
+            <div class="card" onclick="openCategory('cake', this)">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-cake-candles"></i>
+                </div>
+                <h2>كيك</h2>
+                <p>كيك إسفنجي محضّر طازجاً بحشوات غنية</p>
+            </div>
+
+            <div class="card" onclick="openCategory('chocolate', this)">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+                <h2>شوكولا</h2>
+                <p>قطع شوكولا حرفية محشية بأفخر النكهات</p>
+            </div>
+
+            <div class="card" onclick="openCategory('pastries', this)">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-bread-slice"></i>
+                </div>
+                <h2>معجنات</h2>
+                <p>مخبوزات باتيسري طازجة وهشّة من الفرن</p>
+            </div>
+
+            <div class="card" onclick="openCategory('cookies', this)">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-cookie-bite"></i>
+                </div>
+                <h2>كوكيز</h2>
+                <p>كوكيز مخبوز بعناية بقطع الشوكولا الذائبة</p>
+            </div>
+        </div>
+    </main>
+
+    <button class="cart-btn" onclick="openCart()">
+        <i class="fa-solid fa-gift"></i>
+        <span>صندوق حلوياتك</span>
+        <span class="cart-badge" id="cart-count">0</span>
+    </button>
+
+    <div class="modal-overlay" id="category-modal" onclick="closeModalOnBg(event, 'category-modal')">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">القسم</h3>
+                <button class="close-btn" onclick="closeModal('category-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-items"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="cart-modal" onclick="closeModalOnBg(event, 'cart-modal')">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>صندوق حلوياتك المختارة</h3>
+                <button class="close-btn" onclick="closeModal('cart-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="cart-items"></div>
+            <button class="whatsapp-btn" id="send-wa-btn" onclick="sendWhatsApp()">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i>
+                <span>اطلب تحضيرها الآن عبر واتساب</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
